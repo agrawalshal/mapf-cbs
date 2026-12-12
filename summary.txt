@@ -1,0 +1,99 @@
+== Correctness: CBS vs joint-space A* (both optimal) on instances both solved
+  random-32-32-20: 75 of 75 instances give identical optimal SOC
+  room-32-32-4: 73 of 73 instances give identical optimal SOC
+  maze-32-32-2: 50 of 50 instances give identical optimal SOC
+
+== Scalability (25 scenarios per map, 60 s limit)
+  random-32-32-20
+    cbs          100% up to k=10, 50% at k~23, largest solved k=35
+    ecbs_w1.01   100% up to k=20, 50% at k~33, largest solved k=40
+    ecbs_w1.05   100% up to k=40, 50% at k~61, largest solved k=80
+    ecbs_w1.1    100% up to k=50, 50% at k~87, largest solved k=100
+    ecbs_w1.5    100% up to k=100, still >=50% at k=120, largest solved k=120
+    prioritized  100% up to k=40, still >=50% at k=120, largest solved k=120
+    joint_astar  100% up to k=4, still >=50% at k=4, largest solved k=4
+    cbs_pc       100% up to k=25, 50% at k~33, largest solved k=40
+  room-32-32-4
+    cbs          100% up to k=5, 50% at k~18, largest solved k=20
+    ecbs_w1.01   100% up to k=None, 50% at k~19, largest solved k=20
+    ecbs_w1.05   100% up to k=10, 50% at k~28, largest solved k=40
+    ecbs_w1.1    100% up to k=15, 50% at k~41, largest solved k=50
+    ecbs_w1.5    100% up to k=60, still >=50% at k=80, largest solved k=80
+    prioritized  100% up to k=10, 50% at k~46, largest solved k=80
+    joint_astar  100% up to k=3, still >=50% at k=4, largest solved k=4
+    cbs_pc       100% up to k=10, 50% at k~22, largest solved k=30
+  maze-32-32-2
+    cbs          100% up to k=6, 50% at k~12, largest solved k=15
+    ecbs_w1.01   100% up to k=5, 50% at k~15, largest solved k=20
+    ecbs_w1.05   100% up to k=15, 50% at k~26, largest solved k=40
+    ecbs_w1.1    100% up to k=15, 50% at k~39, largest solved k=50
+    ecbs_w1.5    100% up to k=50, still >=50% at k=50, largest solved k=50
+    prioritized  100% up to k=10, 50% at k~29, largest solved k=50
+    joint_astar  100% up to k=4, still >=50% at k=4, largest solved k=4
+    cbs_pc       100% up to k=8, 50% at k~15, largest solved k=20
+  warehouse-10-20-10-2-1
+    cbs          100% up to k=10, 50% at k~29, largest solved k=40
+    ecbs_w1.01   100% up to k=40, 50% at k~89, largest solved k=100
+    ecbs_w1.05   100% up to k=80, 50% at k~123, largest solved k=100
+    ecbs_w1.1    100% up to k=100, 50% at k~125, largest solved k=100
+    ecbs_w1.5    100% up to k=100, 50% at k~133, largest solved k=150
+    prioritized  100% up to k=80, still >=50% at k=150, largest solved k=150
+    cbs_pc       100% up to k=10, 50% at k~38, largest solved k=50
+  Boston_0_256
+    cbs          100% up to k=10, 50% at k~26, largest solved k=30
+    ecbs_w1.01   100% up to k=20, 50% at k~113, largest solved k=100
+    ecbs_w1.05   100% up to k=20, 50% at k~119, largest solved k=100
+    ecbs_w1.1    100% up to k=20, 50% at k~120, largest solved k=150
+    ecbs_w1.5    100% up to k=20, 50% at k~124, largest solved k=150
+    prioritized  100% up to k=100, still >=50% at k=150, largest solved k=150
+    cbs_pc       100% up to k=10, 50% at k~28, largest solved k=30
+
+== Prioritized planning failures
+  random-32-32-20: 8 failures, 8 of them incomplete (no solution found, median 8.03 s; smallest k=50), 0 timeouts
+  room-32-32-4: 23 failures, 23 of them incomplete (no solution found, median 1.11 s; smallest k=15), 0 timeouts
+  maze-32-32-2: 23 failures, 23 of them incomplete (no solution found, median 0.91 s; smallest k=12), 0 timeouts
+  warehouse-10-20-10-2-1: 4 failures, 1 of them incomplete (no solution found, median 2.79 s; smallest k=150), 3 timeouts
+  Boston_0_256: 2 failures, all timeouts
+
+== Prioritized SOC / CBS SOC (instances both solved)
+  random-32-32-20: mean 1.0209, max 1.152, prioritized optimal on 38 of 108 (35%)
+  room-32-32-4: mean 1.0282, max 1.147, prioritized optimal on 28 of 74 (38%)
+  maze-32-32-2: mean 1.0323, max 1.260, prioritized optimal on 67 of 133 (50%)
+  warehouse-10-20-10-2-1: mean 1.0236, max 1.226, prioritized optimal on 19 of 60 (32%)
+  Boston_0_256: mean 1.0022, max 1.037, prioritized optimal on 39 of 54 (72%)
+
+== ECBS suboptimality
+  vs CBS optimum (instances CBS also solved):  mean / max of SOC_ECBS / SOC_CBS
+  certified bound (all ECBS solutions):        mean / max of SOC_ECBS / LB  (true ratio is at most this)
+  random-32-32-20          ecbs_w1.01   vs CBS 1.0004 / 1.0052 over 48;  vs LB 1.0044 / 1.0099 over 72
+  random-32-32-20          ecbs_w1.05   vs CBS 1.0026 / 1.0355 over 48;  vs LB 1.0239 / 1.0500 over 142
+  random-32-32-20          ecbs_w1.1    vs CBS 1.0042 / 1.0418 over 48;  vs LB 1.0376 / 1.1000 over 190
+  random-32-32-20          ecbs_w1.5    vs CBS 1.0068 / 1.0288 over 48;  vs LB 1.0570 / 1.1808 over 238
+  room-32-32-4             ecbs_w1.01   vs CBS 1.0003 / 1.0061 over 49;  vs LB 1.0055 / 1.0100 over 54
+  room-32-32-4             ecbs_w1.05   vs CBS 1.0044 / 1.0419 over 49;  vs LB 1.0252 / 1.0495 over 97
+  room-32-32-4             ecbs_w1.1    vs CBS 1.0051 / 1.0222 over 49;  vs LB 1.0478 / 1.1000 over 138
+  room-32-32-4             ecbs_w1.5    vs CBS 1.0093 / 1.0495 over 49;  vs LB 1.1106 / 1.3413 over 224
+  maze-32-32-2             ecbs_w1.01   vs CBS 1.0010 / 1.0052 over 24;  vs LB 1.0045 / 1.0099 over 63
+  maze-32-32-2             ecbs_w1.05   vs CBS 1.0032 / 1.0264 over 24;  vs LB 1.0205 / 1.0496 over 117
+  maze-32-32-2             ecbs_w1.1    vs CBS 1.0039 / 1.0103 over 24;  vs LB 1.0380 / 1.0995 over 155
+  maze-32-32-2             ecbs_w1.5    vs CBS 1.0095 / 1.0473 over 24;  vs LB 1.0801 / 1.3639 over 200
+  warehouse-10-20-10-2-1   ecbs_w1.01   vs CBS 1.0002 / 1.0019 over 23;  vs LB 1.0040 / 1.0100 over 96
+  warehouse-10-20-10-2-1   ecbs_w1.05   vs CBS 1.0008 / 1.0115 over 23;  vs LB 1.0060 / 1.0279 over 123
+  warehouse-10-20-10-2-1   ecbs_w1.1    vs CBS 1.0013 / 1.0137 over 23;  vs LB 1.0053 / 1.0226 over 125
+  warehouse-10-20-10-2-1   ecbs_w1.5    vs CBS 1.0054 / 1.0399 over 23;  vs LB 1.0166 / 1.0465 over 131
+  Boston_0_256             ecbs_w1.01   vs CBS 1.0000 / 1.0005 over 22;  vs LB 1.0009 / 1.0099 over 113
+  Boston_0_256             ecbs_w1.05   vs CBS 1.0000 / 1.0005 over 22;  vs LB 1.0008 / 1.0046 over 117
+  Boston_0_256             ecbs_w1.1    vs CBS 1.0002 / 1.0041 over 22;  vs LB 1.0010 / 1.0052 over 118
+  Boston_0_256             ecbs_w1.5    vs CBS 1.0009 / 1.0080 over 22;  vs LB 1.0034 / 1.0129 over 121
+
+== CBS: constraint-tree nodes expanded vs conflicts in the root node
+  random-32-32-20: Spearman rho = 0.98 over 183 solved runs (all k pooled)
+      at fixed k (>=10 solved runs): k=2: 1.00, k=3: 1.00, k=4: 0.99, k=5: 0.97, k=10: 0.92, k=15: 0.75, k=20: 0.53
+  room-32-32-4: Spearman rho = 0.97 over 149 solved runs (all k pooled)
+      at fixed k (>=10 solved runs): k=2: 1.00, k=3: 0.99, k=4: 0.97, k=5: 0.94, k=10: 0.58, k=15: 0.67
+  maze-32-32-2: Spearman rho = 0.95 over 135 solved runs (all k pooled)
+      at fixed k (>=10 solved runs): k=2: 0.99, k=4: 0.81, k=6: 0.79, k=8: 0.82, k=10: 0.57, k=12: 0.70
+  warehouse-10-20-10-2-1: Spearman rho = 0.96 over 60 solved runs (all k pooled)
+      at fixed k (>=10 solved runs): k=10: 0.95, k=20: 0.76, k=30: 0.56
+  Boston_0_256: Spearman rho = 0.99 over 54 solved runs (all k pooled)
+      at fixed k (>=10 solved runs): k=10: 1.00, k=20: 0.95

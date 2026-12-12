@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/mapf-map/
+data/scen-random/
+data/*.zip
+results*.csv
+*.png
+demo_output/
